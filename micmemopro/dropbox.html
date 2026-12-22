@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicMemo Pro: sending to Dropbox</title>
+<meta name="description" content="How MicMemo Pro, a voice recorder for Garmin watches, sends recordings to your own Dropbox, step by step.">
+<style>
+  :root { color-scheme: light dark; --bg: #f6f6f4; --text: #1c1c1a; --muted: #63635e; --line: #d4d4cf; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161615; --text: #f1f1ee; --muted: #a9a9a2; --line: #4a4a46; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 8px; }
+  h2 { font-size: 1.1rem; margin: 32px 0 12px; }
+  h3 { font-size: 1rem; margin: 0 0 4px; }
+  p, ul { margin: 0 0 16px; }
+  a { color: inherit; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center; margin: 0 0 20px; }
+  .steps img { display: block; width: 100%; height: auto; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px var(--line); }
+  .steps p { margin: 0; }
+  .files li { overflow-wrap: anywhere; }
+  .note { color: var(--muted); }
+  @media (max-width: 480px) { .steps li { grid-template-columns: 112px 1fr; gap: 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sending recordings to Dropbox</h1>
+  <p>MicMemo Pro is a voice recorder for Garmin watches. Recordings stay on the watch until you send them to your own Dropbox. This page shows every step.</p>
+
+  <h2>Sign in once</h2>
+  <ol class="steps">
+    <li>
+      <img src="dropbox-screens/1-settings.png" width="454" height="454" alt="Watch screen: Settings, with Dropbox marked Not signed in">
+      <div>
+        <h3>1. Choose Dropbox in Settings</h3>
+        <p>Tap the three dots on the record screen to open Settings.</p>
+      </div>
+    </li>
+    <li>
+      <img src="dropbox-screens/2-phone.png" width="454" height="454" alt="Watch screen: Dropbox, Check your phone">
+      <div>
+        <h3>2. Sign in on your phone</h3>
+        <p>Dropbox's own page opens in the Garmin Connect app. Sign in there and allow MicMemo Pro. The app never sees your password.</p>
+      </div>
+    </li>
+    <li>
+      <img src="dropbox-screens/3-signed-in.png" width="454" height="454" alt="Watch screen: Dropbox, Signed in">
+      <div>
+        <h3>3. You're signed in</h3>
+        <p>The watch goes back to Settings by itself. You stay signed in until you sign out.</p>
+      </div>
+    </li>
+  </ol>
+
+  <h2>Send a recording</h2>
+  <ol class="steps" start="4">
+    <li>
+      <img src="dropbox-screens/4-player.png" width="454" height="454" alt="Watch screen: the player with a recording called Trail idea and a More button">
+      <div>
+        <h3>4. Open a recording and tap More</h3>
+        <p>Swipe up on the record screen to see your recordings, then tap one.</p>
+      </div>
+    </li>
+    <li>
+      <img src="dropbox-screens/5-menu.png" width="454" height="454" alt="Watch screen: a menu with Send to Dropbox, Rename and Location">
+      <div>
+        <h3>5. Choose Send to Dropbox</h3>
+        <p>Sending is the app's one paid feature, unlocked with a small one-time fee. The first time, the watch shows a code to buy it.</p>
+      </div>
+    </li>
+    <li>
+      <img src="dropbox-screens/6-sending.png" width="454" height="454" alt="Watch screen: Sending, 62%">
+      <div>
+        <h3>6. Wait while it's sent</h3>
+        <p>The recording goes to Dropbox through the Garmin Connect app, so keep your phone nearby and online. Stay on this screen until it's done.</p>
+      </div>
+    </li>
+    <li>
+      <img src="dropbox-screens/7-sent.png" width="454" height="454" alt="Watch screen: Sent">
+      <div>
+        <h3>7. It's in your Dropbox</h3>
+        <p>You'll find it in Apps &gt; MicMemo Pro. The recording also stays on the watch until you delete it.</p>
+      </div>
+    </li>
+    <li>
+      <img src="dropbox-screens/8-signed-in-settings.png" width="454" height="454" alt="Watch screen: Settings, with Dropbox marked Signed in and Send all showing 3 of 5 sent">
+      <div>
+        <h3>8. Or send everything at once</h3>
+        <p>Send all, in Settings, sends every recording that isn't in Dropbox yet.</p>
+      </div>
+    </li>
+  </ol>
+
+  <h2>What arrives in your Dropbox</h2>
+  <p>Each recording is an audio file named after its date, time and name. If Save location was on, a small text file comes with it, holding the coordinates and links to Google Maps and OpenStreetMap. For example, in Apps &gt; MicMemo Pro:</p>
+  <ul class="files">
+    <li>2026-11-15 17.02.40 Trail idea.ogg</li>
+    <li>2026-11-15 17.02.40 Trail idea location.txt</li>
+  </ul>
+
+  <h2>What the app can access</h2>
+  <ul>
+    <li>Only its own folder, Apps &gt; MicMemo Pro. It can't see or change any other file in your Dropbox.</li>
+    <li>It asks for a single permission, to save files (files.content.write). It doesn't ask for your name, email address or other account details.</li>
+    <li>Nothing is sent by itself. A recording leaves the watch only when you choose Send to Dropbox or Send all.</li>
+    <li>There's no server of ours in between, and we never receive your recordings.</li>
+  </ul>
+
+  <h2>Signing out</h2>
+  <p>Choose Dropbox in Settings again and confirm. That removes the sign-in from the watch and, if your phone is connected, ends it at Dropbox too. Files you've already sent stay in your Dropbox.</p>
+
+  <h2>More</h2>
+  <p><a href="https://apps.garmin.com/apps/743cdfe5-b5df-4cfd-b521-09a5a08c5d78">MicMemo Pro in the Connect IQ store</a><br>
+  <a href="privacy">Privacy notice</a><br>
+  Questions: <a href="mailto:contact_zipel@proton.me">contact_zipel@proton.me</a></p>
+  <p class="note">The pictures come from Garmin's watch simulator and show made-up recordings. MicMemo Pro isn't made or endorsed by Dropbox.</p>
+</main>
+</body>
+</html>
