@@ -166,7 +166,7 @@ input{width:20px;height:20px;accent-color:var(--apple);margin:0}
   // what a step in direction d would do: '' (not allowed), 'go', 'eat', 'push', 'short', 'out' or 'break'
   function look(s, d) {
     if (s.out) return '';
-    const c = NB[s.body[0]][d]; if (c < 0) return '';
+    const c = NB[s.body[0]][d]; if (!(c >= 0)) return '';
     if (s.walls[c]) return s.snake === 2 && s.power ? 'break' : '';
     if (c === s.exit) return left(s) ? '' : 'out';
     const i = s.body.indexOf(c); if (i >= 0 && i < s.body.length - 1) return '';        // the tip of the tail moves away in time
@@ -1145,7 +1145,8 @@ const open = i => $('all').checked || save.total >= SNAKES[i].at;
 
 // the run itself is kept after every step, so closing the page loses nothing
 const POOL = ROOMS.length + ROOMS[0][0], keepRun = () => { try { const on = ['play', 'pause'].includes(G.mode); on ? localStorage.setItem(KEY + '-run', JSON.stringify({ pool: POOL, G: { ...G, mode: 'play', hist: G.hist.slice(-12) } })) : localStorage.removeItem(KEY + '-run'); } catch { /* no storage */ } };
-let G = { mode: 'menu', sel: 0, run: null, s: null, hist: [], note: '', skin: null, end: null };
+const fresh = () => ({ mode: 'menu', sel: 0, run: null, s: null, hist: [], note: '', skin: null, end: null });
+let G = fresh();
 let anim = null, raf = 0;
 
 // ---- playing -----------------------------------------------------------------------------------------------------------
@@ -1354,7 +1355,8 @@ new ResizeObserver(() => draw()).observe(cv);
 window.claude?.hot?.snapshot(() => { settle(); return { G }; });
 const start = d => {
   if (!d || !d.G) { try { const k = JSON.parse(localStorage.getItem(KEY + '-run') || 'null'); if (k && k.pool === POOL) d = k; } catch { /* no storage */ } }
-  if (d && d.G && VIEW[d.G.mode]) G = d.G; if (G.mode === 'play' && G.s.out) return out(); draw();
+  try { if (d && d.G && VIEW[d.G.mode]) G = d.G; if (G.mode === 'play') E.heading(G.s); if (G.mode === 'play' && G.s.out) return out(); draw(); }
+  catch { G = fresh(); keepRun(); draw(); }                // a kept run that can't be read: start at the menu
 };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
 window.SlowSnake.debug = { get G() { return G; }, press, go, draw, settle, begin, save };
