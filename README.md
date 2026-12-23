@@ -6,6 +6,7 @@ Each app has its own folder, such as `micmemopro/privacy.html` (https://zipel.gi
 an app, add its folder and a line in `index.html`. Each app's notice is kept in that app's own repository and copied
 here.
 
-`slowsnake/` is the browser version of Slow Snake (https://zipel.github.io/slowsnake/), copied from `prototype/` in the
-[SlowSnake](https://github.com/zipel/SlowSnake) repository. Change it there, build it, and copy `index.html` and
-`preview.png` here.
+The games can be played in the browser. Each one is made in its own repository: change it there, build it, and copy its
+`index.html` and `preview.png` here.
+
+- `slowsnake/` (https://zipel.github.io/slowsnake/), from `prototype/` in [SlowSnake](https://github.com/zipel/SlowSnake)
