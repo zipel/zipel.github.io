@@ -16,7 +16,7 @@
 :root{color-scheme:dark;--ground:#111218;--ink:#fff;--soft:#c3c8d6;--gold:#ffcf33;--blue:#2c6fc4}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-main{--w:min(calc(100vw - 20px),430px);position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:grid;gap:34px;padding:24px max(16px,2.6vw) 48px}
+main{--w:min(calc(100vw - 20px),430px);position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr);gap:34px;padding:24px max(16px,2.6vw) 48px}
 h1{margin:0;line-height:0}.title{height:clamp(30px,7.6vw,42px);max-width:100%}
 h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 header p{margin:12px 0 0;font-size:18px;color:var(--soft);text-wrap:balance}
@@ -26,7 +26,7 @@ ul li::marker{color:var(--gold)}
 b{font-weight:700}a{color:var(--gold)}
 .small{font-size:14px;color:var(--soft)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-section{display:grid;gap:28px;align-content:start}
+section{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-content:start}
 
 /* the watch in the big dial */
 .stage{justify-items:center;gap:0;padding-block:calc(var(--w)*.2) 0}
@@ -245,6 +245,11 @@ class Dial {
     return [this.stacks.map(s => s.slice()), this.now, this.next, this.score, this.drops, this.day, this.seed];
   }
 
+  // The same dial again, also in the middle of a move.
+  copy() {
+    return Object.assign(Object.create(Dial.prototype), this, { stacks: this.stacks.map(s => s.slice()) });
+  }
+
   // Can this be unpacked? What a browser kept may be from another version, or broken.
   static isGame(kept) {
     const whole = (n, from, to) => Number.isInteger(n) && n >= from && n <= to;
@@ -342,16 +347,14 @@ class Game {
     this.write({ best, biggest, day, dayBest, seen, last, games: games.map(g => g && g.pack()) });
   }
 
-  // The page goes away, perhaps for good.
+  // The page goes away, perhaps for good: keeps the game as it will be after the move that is under way. The one on the screen stays as it
+  // is, and goes on if the page comes back.
   leave() {
-    if (this.mode === 'play') {
-      this.finishMove();
-      if (this.dial.isOver()) {   // closed while "no room left" was showing
-        this.finish();
-        return;
-      }
-    }
-    this.save();
+    if (this.mode !== 'play' || this.practice) return this.save();
+    const dial = this.dial.copy(), later = Object.assign(Object.create(Game.prototype), this, { dial, games: this.games.slice() });
+    later.games[dial.day ? 1 : 0] = dial;
+    later.stop();
+    later.save();
   }
 
   // The score of a game that waits, or -1.
@@ -381,7 +384,7 @@ class Game {
 
   // From the page: a position to try. The games that wait stay as they are, and nothing counts.
   jump(position) {
-    if (this.mode === 'play') this.leave();
+    if (this.mode === 'play') this.stop();
     this.practice = position;
     this.start(Dial.unpack(position));
   }
@@ -567,6 +570,12 @@ class Game {
     if (this.movement === 'fly' || this.movement === 'join') while (this.dial.join());
     if (this.movement !== 'end') this.rest();
   }
+
+  // The same, and "no room left" isn't shown either.
+  stop() {
+    this.finishMove();
+    if (this.movement === 'end') this.finish();
+  }
 }
 if (typeof module !== 'undefined') module.exports = { Game };
 </script>
@@ -664,8 +673,8 @@ const Watch = (() => {
 
   // ---- buttons, keys, mouse and taps ----------------------------------------------------------------------------------------
 
-  // The game: paint() draws it, busy() is true while something moves, press(button), click(x, y, with a mouse or not), and leave() and wake()
-  // when the page is left and seen again.
+  // The game: paint() draws it, busy() is true while something moves, press(button), click(x, y, with a mouse or not), and leave()
+  // when the page goes away, perhaps for good.
   let game = null, raf = 0;
   const watch = { SIZE, M, SMALL, LARGE, c, $, finger, still, disc, slab, width, write, line, startHint, rows, rowAt, show, start, say, focus, mouse: null }; // mouse: where it points, until a key is used
 
@@ -754,15 +763,10 @@ const Watch = (() => {
       }
     });
     addEventListener('pagehide', () => game.leave());
-    addEventListener('pageshow', e => {                      // back from another page, as it was left
-      if (!e.persisted) return;
-      game.wake();
-      show();
-    });
+    addEventListener('pageshow', () => show());              // also back from another page, as it was left
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) return game.leave();
-      game.wake();
-      show();
+      if (document.hidden) game.leave();
+      else show();
     });
     new ResizeObserver(() => show()).observe(cv);
   }
@@ -1090,7 +1094,7 @@ const Watch = (() => {
     Watch.focus();
   });
 
-  Watch.start({ paint, busy: () => game.movement !== '', press: b => game.press(b), click, leave: () => game.leave(), wake: () => {} });
+  Watch.start({ paint, busy: () => game.movement !== '', press: b => game.press(b), click, leave: () => game.leave() });
   window.dial2048 = { game, Watch };              // for tests in the browser's console
 }
 </script>
