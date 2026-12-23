@@ -10,3 +10,4 @@ The games can be played in the browser. Each one is made in its own repository: 
 `index.html` and `preview.png` here.
 
 - `slowsnake/` (https://zipel.github.io/slowsnake/), from `prototype/` in [SlowSnake](https://github.com/zipel/SlowSnake)
+- `dial2048/` (https://zipel.github.io/dial2048/), from `web/` in [Dial2048](https://github.com/zipel/Dial2048)
